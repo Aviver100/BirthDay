@@ -28,8 +28,8 @@
 <body>
   <div class="ambient-bg" aria-hidden="true"></div>
 
-  <!-- Top Sync Bar -->
-  <div class="top-strip">
+  <!-- Top Sync Bar (hidden by default; open with ?admin=1) -->
+  <div id="top-strip" class="top-strip hidden">
     <div class="container top-strip-inner">
       <div id="sync-status" class="sync-pill">
         <span class="sync-dot"></span>
@@ -47,11 +47,14 @@
       <div class="floral-corner top-right" aria-hidden="true">🌸</div>
       <div class="floral-corner bottom-left" aria-hidden="true">🌿</div>
 
-      <div class="hero-kicker">חגיגה משפחתית באהבה ✨</div>
       <h1 id="event-title" class="hero-title">יום הולדת לסבתא</h1>
       <p id="event-subtitle" class="hero-subtitle">חוגגים יום הולדת - מי מביא מה וכמה?</p>
 
-      <div id="event-meta-pills" class="event-meta"></div>
+      <div id="event-meta-pills" class="event-meta">
+        <span class="meta-pill">📅 06/12/2026</span>
+        <span class="meta-pill">🕒 15:30</span>
+        <a class="meta-pill" href="https://www.google.com/maps/search/?api=1&query=%D7%A7%D7%99%D7%91%D7%95%D7%A5%20%D7%90%D7%95%D7%A8%D7%99%D7%9D" target="_blank" rel="noopener">📍 קיבוץ אורים</a>
+      </div>
 
       <div id="event-note-box" class="event-note">
         <span>💌</span>
@@ -61,8 +64,6 @@
       <div class="hero-actions">
         <button id="btn-add-item" class="btn btn-primary btn-lg" type="button">➕ הוסף פריט לרשימה</button>
         <button id="btn-refresh" class="btn btn-secondary" type="button">🔄 רענן מהטבלה</button>
-        <a id="link-open-sheet" class="btn btn-outline" target="_blank" rel="noopener">📊 פתח גוגל שיטס</a>
-        <button id="btn-print" class="btn btn-outline no-print" type="button">🖨️ הדפסה</button>
       </div>
     </div>
   </header>

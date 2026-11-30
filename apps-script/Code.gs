@@ -30,9 +30,9 @@ const ITEM_HEADERS = [
 const DEFAULT_EVENT_ROWS = [
   ['כותרת', 'יום הולדת לסבתא'],
   ['תת_כותרת', 'חוגגים יום הולדת - מי מביא מה וכמה?'],
-  ['תאריך', 'יום שבת, כ"ה בכסלו'],
-  ['שעה', '12:30'],
-  ['מיקום', 'אצל סבתא בבית'],
+  ['תאריך', '06/12/2026'],
+  ['שעה', '15:30'],
+  ['מיקום', 'קיבוץ אורים'],
   ['הודעה', 'בחרו פריט פנוי וסמנו שאתם מביאים אותו, או הוסיפו מנה חדשה לרשימה!']
 ];
 
@@ -111,7 +111,7 @@ function readEventObject() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const sheet = ss.getSheetByName(EVENT_SHEET_NAME);
   if (!sheet || sheet.getLastRow() < 2) return {};
-  const values = sheet.getRange(2, 1, sheet.getLastRow() - 1, 2).getValues();
+  const values = sheet.getRange(2, 1, sheet.getLastRow() - 1, 2).getDisplayValues();
   const map = {};
   for (let i = 0; i < values.length; i++) {
     const key = String(values[i][0] || '').trim();

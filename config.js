@@ -11,13 +11,16 @@ window.GRANDMA_BIRTHDAY_CONFIG = {
   // כל עוד זה ריק, האתר יקרא מהטבלה אוטומטית (קריאה בלבד), או ישתמש בכתובת שהוגדרה דרך מסך ההגדרות בדפדפן.
   APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxpZH7ZwVTfp4mL8tZ3OOHoeWC9ip1EJetl7xtU0t5-KiqwHqk5ldtwKs3hmwfn2Bezkg/exec',
 
-  // פרטי ברירת מחדל לאירוע (ניתנים לעדכון גם ישירות מתוך טבלת הגוגל שיטס בלשונית "פרטי_אירוע")
+  // קובע שפרטי האירוע (תאריך, שעה, מיקום וכותרות) יוצגו מכאן בדף הראשי
+  USE_CONFIG_EVENT: true,
+
+  // פרטי האירוע בדף הראשי
   DEFAULT_EVENT: {
     title: 'יום הולדת לסבתא',
     subtitle: 'חוגגים יום הולדת - מי מביא מה וכמה?',
-    date: 'בקרוב — יעודכן בטבלה',
-    time: '',
-    location: '',
+    date: '06/12/2026',
+    time: '15:30',
+    location: 'קיבוץ אורים',
     note: 'בחרו פריט פנוי מהרשימה וסמנו שאתם מביאים אותו, או הוסיפו מנה משלכם!'
   }
 };

@@ -48,10 +48,6 @@
     return (localStorage.getItem(STORAGE_SCRIPT_KEY) || '').trim();
   }
 
-  function getSheetEditUrl() {
-    return `https://docs.google.com/spreadsheets/d/${CFG.SHEET_ID}/edit?gid=${CFG.SHEET_GID || '0'}#gid=${CFG.SHEET_GID || '0'}`;
-  }
-
   let toastTimer = null;
   function showToast(msg, isError = false) {
     const el = $('toast');
@@ -194,6 +190,22 @@
     return !it.broughtBy && it.status === 'פנוי';
   }
 
+  function cleanSheetTime(val) {
+    const str = String(val || '').trim();
+    const match1899 = str.match(/1899\s+(\d{2}:\d{2})/);
+    if (match1899) return match1899[1];
+    return str;
+  }
+
+  function resolveEvent(remoteEvent) {
+    const cleaned = { ...(remoteEvent || {}) };
+    if (cleaned.time) cleaned.time = cleanSheetTime(cleaned.time);
+    if (CFG.USE_CONFIG_EVENT) {
+      return { ...cleaned, ...CFG.DEFAULT_EVENT };
+    }
+    return { ...CFG.DEFAULT_EVENT, ...cleaned };
+  }
+
   async function fetchSheetData() {
     const scriptUrl = getScriptUrl();
     state.writeEnabled = Boolean(scriptUrl);
@@ -205,7 +217,7 @@
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || 'שגיאה בקריאה מ-Apps Script');
         state.items = (data.items || []).map(normalizeItem);
-        state.event = { ...CFG.DEFAULT_EVENT, ...(data.event || {}) };
+        state.event = resolveEvent(data.event);
         state.demoMode = false;
         setSyncStatus('connected', 'מחובר לגוגל שיטס (קריאה וכתיבה פעילים)');
         renderAll();
@@ -234,7 +246,7 @@
           const evText = await evRes.text();
           if (!evText.includes('<!DOCTYPE')) {
             const evObj = mapEventCsv(parseCsv(evText));
-            state.event = { ...CFG.DEFAULT_EVENT, ...evObj };
+            state.event = resolveEvent(evObj);
           }
         }
       } catch {
@@ -269,7 +281,7 @@
       state.items = data.items.map(normalizeItem);
     }
     if (data.event) {
-      state.event = { ...CFG.DEFAULT_EVENT, ...data.event };
+      state.event = resolveEvent(data.event);
     }
     return data;
   }
@@ -702,9 +714,10 @@
 
   // --- Event Listeners ---
   function bindEvents() {
-    $('link-open-sheet').href = getSheetEditUrl();
+    if (new URLSearchParams(window.location.search).get('admin') === '1') {
+      $('top-strip').classList.remove('hidden');
+    }
     $('btn-refresh').onclick = () => fetchSheetData();
-    $('btn-print').onclick = () => window.print();
     $('btn-add-item').onclick = openAddItemModal;
     $('btn-empty-add').onclick = openAddItemModal;
     $('btn-open-settings').onclick = openSettingsModal;
