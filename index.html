@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>יום הולדת לסבתא 💐 — רשימת ארגון משפחתית</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Top Sync Bar -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div id="sync-status" class="sync-pill">
+        <span class="sync-dot"></span>
+        <span id="sync-text">מתחבר לטבלת הגוגל שיטס...</span>
+      </div>
+      <div class="top-strip-actions">
+        <button id="btn-demo-toggle" class="link-btn hidden" type="button">✨ צפה בדוגמה</button>
+        <button id="btn-open-settings" class="link-btn" type="button">⚙️ הגדרות וחיבור כתיבה</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="container hero-wrap">
+    <div class="hero-card">
+      <div class="floral-corner top-right" aria-hidden="true">🌸</div>
+      <div class="floral-corner bottom-left" aria-hidden="true">🌿</div>
+
+      <div class="hero-kicker">חגיגה משפחתית באהבה ✨</div>
+      <h1 id="event-title" class="hero-title">יום הולדת לסבתא</h1>
+      <p id="event-subtitle" class="hero-subtitle">חוגגים ביחד באהבה, באוכל טוב ובמשפחה חמה</p>
+
+      <div id="event-meta-pills" class="event-meta"></div>
+
+      <div id="event-note-box" class="event-note">
+        <span>💌</span>
+        <span id="event-note-text">בחרו פריט פנוי מהרשימה וסמנו שאתם מביאים אותו, או הוסיפו מנה משלכם!</span>
+      </div>
+
+      <div class="hero-actions">
+        <button id="btn-add-item" class="btn btn-primary btn-lg" type="button">➕ הוסף פריט לרשימה</button>
+        <button id="btn-refresh" class="btn btn-secondary" type="button">🔄 רענן מהטבלה</button>
+        <a id="link-open-sheet" class="btn btn-outline" target="_blank" rel="noopener">📊 פתח גוגל שיטס</a>
+        <button id="btn-print" class="btn btn-outline no-print" type="button">🖨️ הדפסה</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Setup / Read-Only Notice Banner (shown only when needed) -->
+    <section id="banner-notice" class="notice-banner hidden">
+      <div class="notice-icon">💡</div>
+      <div class="notice-body">
+        <strong id="notice-title">האתר מחובר לטבלת הגוגל שיטס!</strong>
+        <p id="notice-desc"></p>
+      </div>
+      <div class="notice-actions">
+        <button id="btn-banner-demo" class="btn btn-sm btn-secondary hidden" type="button">טען דוגמה זמנית</button>
+        <button id="btn-banner-setup" class="btn btn-sm btn-primary" type="button">חיבור עריכה מהאתר</button>
+      </div>
+    </section>
+
+    <!-- Progress & Stats -->
+    <section class="stats-section">
+      <div class="progress-card">
+        <div class="progress-head">
+          <span class="progress-label">התקדמות הארגון</span>
+          <span id="progress-percent" class="progress-pct">0% מאורגן</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-total">0</div>
+          <div class="stat-label">סה"כ פריטים</div>
+        </div>
+        <div class="stat-card stat-free">
+          <div class="stat-num" id="stat-free">0</div>
+          <div class="stat-label">פנויים לבחירה</div>
+        </div>
+        <div class="stat-card stat-taken">
+          <div class="stat-num" id="stat-taken">0</div>
+          <div class="stat-label">כבר נתפסו</div>
+        </div>
+        <div class="stat-card stat-people">
+          <div class="stat-num" id="stat-people">0</div>
+          <div class="stat-label">משתתפים</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contributors Strip -->
+    <section id="contributors-section" class="contributors-card hidden">
+      <div class="section-mini-head">
+        <h3>👨‍👩‍👧‍👦 מי מביא מה?</h3>
+        <button id="btn-clear-person" class="link-btn hidden" type="button">הצג את כולם</button>
+      </div>
+      <div id="contributors-list" class="contributors-list"></div>
+    </section>
+
+    <!-- Filters & Search -->
+    <section class="filters-bar">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-input" type="search" placeholder="חפשו מנה, שם משתתף או הערה..." />
+      </div>
+
+      <div class="status-pills" role="group" aria-label="סינון לפי סטטוס">
+        <button class="filter-pill active" data-status="all" type="button">הכל</button>
+        <button class="filter-pill" data-status="free" type="button">🟢 פנוי לבחירה</button>
+        <button class="filter-pill" data-status="taken" type="button">🎉 תפוס / מוכן</button>
+      </div>
+    </section>
+
+    <section id="category-tabs" class="category-tabs" aria-label="סינון לפי קטגוריה"></section>
+
+    <!-- Items Container -->
+    <section id="items-container" class="items-container"></section>
+
+    <!-- Empty State -->
+    <section id="empty-state" class="empty-state hidden">
+      <div class="empty-emoji">🍰</div>
+      <h3 id="empty-title">הרשימה עדיין ריקה</h3>
+      <p id="empty-desc">התחילו להוסיף מנות, שתייה או כלים — והכול יישמר ישירות בטבלת הגוגל שיטס של המשפחה.</p>
+      <div class="empty-actions">
+        <button id="btn-empty-add" class="btn btn-primary" type="button">➕ הוסף פריט ראשון</button>
+        <button id="btn-empty-demo" class="btn btn-secondary" type="button">✨ הצג דוגמה למראה האתר</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>נבנה באהבה ליום ההולדת של סבתא 💐 • המידע מסונכרן עם Google Sheets</p>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="alert"></div>
+
+  <!-- MODAL: Claim Item -->
+  <div id="modal-claim" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🙋 אני מביא/ה את זה!</h3>
+        <button class="modal-close" data-close="modal-claim" type="button" aria-label="סגור">✕</button>
+      </div>
+      <p class="modal-item-preview">פריט: <strong id="claim-item-title"></strong></p>
+      <form id="form-claim" class="modal-form">
+        <label class="field">
+          <span>השם שלך (יופיע ברשימה ובטבלה) *</span>
+          <input id="claim-name" type="text" maxlength="40" placeholder="למשל: יעל כהן" required />
+        </label>
+        <label class="field">
+          <span>הערה (לא חובה — למשל: טבעוני, ללא גלוטן, מגיעה ב-12:00)</span>
+          <textarea id="claim-notes" rows="2" maxlength="160" placeholder="הוסיפו הערה אם תרצו..."></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close="modal-claim">ביטול</button>
+          <button type="submit" class="btn btn-primary">שמור בטבלה ✓</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Item -->
+  <div id="modal-item" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-item-title">➕ הוספת פריט חדש</h3>
+        <button class="modal-close" data-close="modal-item" type="button" aria-label="סגור">✕</button>
+      </div>
+      <form id="form-item" class="modal-form">
+        <div class="row-2">
+          <label class="field">
+            <span>קטגוריה *</span>
+            <select id="item-category">
+              <option value="סלטים">🥗 סלטים</option>
+              <option value="מנות עיקריות">🍲 מנות עיקריות</option>
+              <option value="תוספות">🥔 תוספות</option>
+              <option value="מאפים ולחמים">🥖 מאפים ולחמים</option>
+              <option value="קינוחים">🎂 קינוחים</option>
+              <option value="שתייה">🥤 שתייה</option>
+              <option value="כלים ולוגיסטיקה">🍽️ כלים ולוגיסטיקה</option>
+              <option value="מתנה והפתעה">🎁 מתנה והפתעה</option>
+              <option value="כללי">✨ כללי</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>כמות / גודל</span>
+            <input id="item-quantity" type="text" maxlength="40" placeholder="למשל: 2 קערות / 3 בקבוקים" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>שם הפריט / המנה *</span>
+          <input id="item-name" type="text" maxlength="80" placeholder="למשל: סלט קינואה וחמוציות" required />
+        </label>
+
+        <div class="row-2">
+          <label class="field">
+            <span>מי מביא? (השאירו ריק אם פנוי לבחירה)</span>
+            <input id="item-brought-by" type="text" maxlength="40" placeholder="ריק = פנוי" />
+          </label>
+          <label class="field">
+            <span>סטטוס</span>
+            <select id="item-status">
+              <option value="פנוי">🟢 פנוי</option>
+              <option value="תפוס">🎉 תפוס</option>
+              <option value="מוכן">✅ מוכן</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>הערות (אלרגיות, חימום, הגשה וכו')</span>
+          <textarea id="item-notes" rows="2" maxlength="200" placeholder="למשל: חלבי / פרווה, להביא בכלי הגשה"></textarea>
+        </label>
+
+        <div class="modal-actions between">
+          <button id="btn-delete-item" type="button" class="btn btn-danger hidden">🗑️ מחק פריט</button>
+          <div class="modal-actions-right">
+            <button type="button" class="btn btn-outline" data-close="modal-item">ביטול</button>
+            <button type="submit" class="btn btn-primary">שמור שינויים ✓</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Settings & Apps Script Setup -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <h3>⚙️ חיבור לכתיבה בטבלה והגדרות אירוע</h3>
+        <button class="modal-close" data-close="modal-settings" type="button" aria-label="סגור">✕</button>
+      </div>
+
+      <div class="settings-section">
+        <h4>1. חיבור Google Apps Script (לשמירה ישירה מהאתר לטבלה)</h4>
+        <p class="muted small">
+          הקריאה מהטבלה עובדת תמיד אוטומטית. כדי שגם <strong>הוספה, עריכה ותפיסת פריטים מהאתר</strong> יישמרו ישירות בגוגל שיטס,
+          מדביקים את הקוד מקובץ <code>apps-script/Code.gs</code> ב-Apps Script של הטבלה, מפרסמים כ-Web App, ומכניסים את הקישור כאן או בקובץ <code>config.js</code>.
+        </p>
+
+        <form id="form-script-url" class="inline-form">
+          <input id="input-script-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" dir="ltr" />
+          <button type="submit" class="btn btn-primary">שמור ובדוק חיבור</button>
+        </form>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="settings-section">
+        <h4>2. עריכת פרטי האירוע בכותרת האתר</h4>
+        <p class="muted small">נשמר בלשונית <code>פרטי_אירוע</code> בתוך טבלת הגוגל שיטס (דורש חיבור Apps Script).</p>
+        <form id="form-event-details" class="modal-form">
+          <div class="row-2">
+            <label class="field">
+              <span>כותרת ראשית</span>
+              <input id="edit-event-title" type="text" placeholder="יום הולדת לסבתא" />
+            </label>
+            <label class="field">
+              <span>תת-כותרת</span>
+              <input id="edit-event-subtitle" type="text" placeholder="חוגגים ביחד באהבה..." />
+            </label>
+          </div>
+          <div class="row-3">
+            <label class="field">
+              <span>תאריך</span>
+              <input id="edit-event-date" type="text" placeholder="שבת 12.12" />
+            </label>
+            <label class="field">
+              <span>שעה</span>
+              <input id="edit-event-time" type="text" placeholder="12:30" />
+            </label>
+            <label class="field">
+              <span>מיקום</span>
+              <input id="edit-event-location" type="text" placeholder="אצל סבתא בבית" />
+            </label>
+          </div>
+          <label class="field">
+            <span>הודעה למשפחה</span>
+            <input id="edit-event-note" type="text" placeholder="הודעה קצרה שתופיע בראש העמוד" />
+          </label>
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-secondary">עדכן פרטי אירוע בטבלה</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
